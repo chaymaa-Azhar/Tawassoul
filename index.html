@@ -1,18 +1,45 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link rel="stylesheet" href="css/output.css">
-
+    <title>Tawassoul</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="script.js">
 </head>
 <body>
     <header>
      <nav>
-        <img src="src/images/image.png" >
-        <h3 >Gestionnaire des participants</h3>
+        <img src="src/images/image.png" alt="logo Tawassoul">
+        <h1>Gestionnaire des participants</h1>
+        <p id="nombre_total"></p>
+        <p id="nombre_selection"></p>
      </nav>
     </header>
+    <main>
+        <form action="">
+            <label for="name">nom</label>
+            <input type="text" id="name" placeholder="entrer votre nom">
+            <label for="email" >email</label>
+            <input type="email"  id="email" placeholder="entrer votre email">
+            <select name="formation" id="formation">
+                <option value="Bureautique">Bureautique</option>
+                <option value="Web">web</option>
+                <option value="Langues">Langues</option>
+            </select>
+            <button type="submit" id="ajouter">Ajouter</button>
+            
+        </form>
+        <div class="recherche">
+        <label for="inp_recherche">recherche</label>
+        <input type="text" id="inp_recherche" placeholder="recherche">
+        <button data-formation="Bureautique">Bureautique</button>
+        <button data-formation="Web">Web</button>
+        <button data-formation="Langues">Langues</button>
+       </div>
+        <ul id="liste"></ul>
+            <button id="supprimer">supprimer selection</button>
+
+    </main>
 </body>
 </html>
