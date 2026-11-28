@@ -1,0 +1,79 @@
+:root{
+    --vert:#059669;
+    --gris:#F3F4F6 ;
+    --sombre:#1F2937;
+}
+body{
+    font-family: sans-serif;
+    background-color:var(--vert);
+    color: var(--sombre);
+    margin: auto;
+}
+nav{
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+h1{
+    font-size: 20px;
+}
+nav>img{
+    height: 100px;
+    width: 100px;
+    border-radius: 50%;
+} 
+main{
+  display: grid;
+   grid-template-columns: 1fr 1fr;
+  grid-template-areas: 
+                     "form recherche"
+                     "liste  liste";
+ gap: 30px; 
+ margin: 20px;
+}
+form{grid-area: form;}
+.recherche{grid-area: recherche;}
+#liste{grid-area: liste;}
+
+form{
+     display: grid;
+     grid-template-columns: auto 1fr;
+     gap: 1rem;
+}
+form select{
+    width: 10rem;
+}
+input{
+    background-color:var(--gris);
+    width: 10rem;
+    border-radius: 5px;
+}
+button {
+    width: 6rem;
+    border-radius: 30px;
+    transition: transform 0.5s;
+    background-color:rgb(127, 151, 143);
+}
+button:hover{
+    transform: translateY(-4px);
+  }
+@media(max-width : 767px){
+    main{
+        display: grid;
+        grid-template-columns: 1fr;
+        grid-template-areas: 'form'
+                    'recherche'
+                     'Liste';
+        gap: 40px;
+    }
+    form{grid-area: form;}
+    .recherche{grid-area: recherche;}
+    #liste{grid-area: Liste;}
+    .recherche button{
+        margin-top: 20px;
+    }
+    button{
+        padding: 9px;
+    }
+    
+}
