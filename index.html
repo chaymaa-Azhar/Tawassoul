@@ -21,9 +21,9 @@
     <main>
         <form action="">
             <label for="name">nom</label>
-            <input type="text" id="name" placeholder="entrer votre nom">
+            <div><input type="text" id="name" placeholder="entrer votre nom"><span id="erreur_nom" ></span></div>
             <label for="email" >email</label>
-            <input type="email"  id="email" placeholder="entrer votre email">
+            <div><input type="email"  id="email" placeholder="entrer votre email"><span id="erreur_email" ></span></div>
             <label for="formation">Formation</label>
             <select name="formation" id="formation">
                 <option value="Bureautique">Bureautique</option>
@@ -41,8 +41,10 @@
         <button data-formation="Langues">Langues</button>
        </div>
        <div class="list">
+        <label for="U_box">select All</label>
+        <input type="checkbox" id="U_box" hidden>
         <ul id="liste">
-            <input type="checkbox" id="U_box" hidden>
+
         </ul>
             <button id="supprimer">supprimer selection</button>
         </div>

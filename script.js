@@ -6,10 +6,20 @@ const email = document.getElementById('email')
 const formation = document.getElementById('formation')
 const supprimer =document.getElementById('supprimer')
 const Ubox =document.getElementById('U_box')
+const errnom = document.getElementById('erreur_nom')
+const erremail = document.getElementById('erreur_email')
+
 
 function ajouterELement(e){
     e.preventDefault()
      Ubox.hidden=false
+
+     const nomOk = validerNom(nom.value.trim())
+     const emailOk = validerEmail(email.value.trim())
+     errnom.textContent = nomOk ? '' : 'Le nom doit contenir au moins 3 lettres'
+     erremail.textContent = emailOk ? '' : 'Email invalide (exemple : nom@mail.com)'
+     if (!nomOk || !emailOk) return
+
      const participant =document.createElement('li')
       participant.innerHTML= ` <input class='box'type='checkbox'><span>${nom.value}</span>
                                <span>${email.value}</span>
@@ -40,10 +50,44 @@ Ubox.addEventListener('click',()=>{
                 checkbox.checked = false
              }
         })
-    Ubox.hidden=true
        
 })
 
 
+function validerNom(nom){
+    const regex = /^[a-zA-Z\s]{3,}$/
+    return regex.test(nom)
+
+    
+}
+nom.addEventListener('input',()=>{
+    errnom.textContent= validerNom(nom.value)? '':'nom doit contenir au moin 3 lettre'})
+
+function validerEmail(email){
+    const regex = /^\w+@\w+\.\w+$/
+    return regex.test(email)
+    
+}
+
+email.addEventListener('input',()=>{
+   erremail.textContent= validerEmail(email.value)?'':'Email invalide (exemple : nom@mail.com)'
+
+})
+
+
+const nombre =document.getElementById('nombre_total')
+const N_selection=document.getElementById('nombre_selection')
+function mettreAJourCompteurs() {
+const total = document.querySelectorAll('.box').length
+const selection = document.querySelectorAll('.box:checked').length
+nombre.textContent = `Total : ${total} `
+N_selection.textContent = `Sélectionnés : ${selection}`
+}
+
+liste.addEventListener('change', (e) => {
+    if (e.target.classList.contains('box')) {
+        mettreAJourCompteurs()
+    }
+})
 
 
