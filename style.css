@@ -33,7 +33,7 @@ main{
 }
 form{grid-area: form;}
 .recherche{grid-area: recherche;}
-#liste{grid-area: liste;}
+.list{grid-area: liste;}
 
 form{
      display: grid;
@@ -68,7 +68,7 @@ button:hover{
     }
     form{grid-area: form;}
     .recherche{grid-area: recherche;}
-    #liste{grid-area: Liste;}
+     .list{grid-area: Liste;}
     .recherche button{
         margin-top: 20px;
     }
@@ -76,4 +76,10 @@ button:hover{
         padding: 9px;
     }
     
+}
+#liste li span{
+    margin-right: 10px;
+}
+#liste{
+    list-style: none;
 }
