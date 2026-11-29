@@ -13,7 +13,7 @@ const erremail = document.getElementById('erreur_email')
 function ajouterELement(e){
     e.preventDefault()
      Ubox.hidden=false
-
+     mettreAJourCompteurs()
      const nomOk = validerNom(nom.value.trim())
      const emailOk = validerEmail(email.value.trim())
      errnom.textContent = nomOk ? '' : 'Le nom doit contenir au moins 3 lettres'
@@ -23,7 +23,8 @@ function ajouterELement(e){
      const participant =document.createElement('li')
       participant.innerHTML= ` <input class='box'type='checkbox'><span>${nom.value}</span>
                                <span>${email.value}</span>
-                              <span>${formation.value}</span>`
+                              <span>${formation.value}</span>
+                              <button class="btn-supprimer" type="button" >Supprimer</button>`
       participant.style.color='black'
       liste.append(participant)
 }
@@ -84,10 +85,18 @@ nombre.textContent = `Total : ${total} `
 N_selection.textContent = `Sélectionnés : ${selection}`
 }
 
-liste.addEventListener('change', (e) => {
+liste.addEventListener('click', (e) => {
     if (e.target.classList.contains('box')) {
         mettreAJourCompteurs()
     }
+    if(e.target.classList.contains('btn-supprimer')){
+        e.target.closest('li').remove()
+        mettreAJourCompteurs()
+    }
 })
+
+
+
+
 
 
