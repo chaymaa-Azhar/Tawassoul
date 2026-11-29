@@ -23,12 +23,15 @@ function ajouterELement(e){
      const participant =document.createElement('li')
      participant.dataset.nom = nom.value.toLowerCase()
      participant.dataset.formation= formation.value
+     participant.dataset.email=email.value
       participant.innerHTML= ` <input class='box'type='checkbox'><span>${nom.value}</span>
                                <span>${email.value}</span>
                               <span>${formation.value}</span>
                               <button class="btn-supprimer" type="button" >Supprimer</button>`
       participant.style.color='black'
       liste.append(participant)
+
+ sauvegarder()
 }
 ajouter.addEventListener('click',ajouterELement)
 
@@ -42,7 +45,8 @@ supprimer.addEventListener('click',(e)=>{
         
     });
     Ubox.hidden=true
-   
+
+sauvegarder()
 })
 
 Ubox.addEventListener('click',()=>{
@@ -95,7 +99,9 @@ liste.addEventListener('click', (e) => { //deligation
     if(e.target.classList.contains('btn-supprimer')){
         e.target.closest('li').remove()
         mettreAJourCompteurs()
+        sauvegarder()
     }
+
 })
 
 
@@ -124,5 +130,12 @@ buttons.addEventListener('click',(e)=>{
 
 
 
+function sauvegarder() {
+    localStorage.setItem('liste', liste.innerHTML)
+}
 
-
+function charger() {
+    liste.innerHTML = localStorage.getItem('liste') || ''
+    mettreAJourCompteurs()
+}
+charger()
