@@ -21,6 +21,8 @@ function ajouterELement(e){
      if (!nomOk || !emailOk) return
 
      const participant =document.createElement('li')
+     participant.dataset.nom = nom.value.toLowerCase()
+     participant.dataset.formation= formation.value
       participant.innerHTML= ` <input class='box'type='checkbox'><span>${nom.value}</span>
                                <span>${email.value}</span>
                               <span>${formation.value}</span>
@@ -39,6 +41,7 @@ supprimer.addEventListener('click',(e)=>{
       }
         
     });
+    Ubox.hidden=true
    
 })
 
@@ -85,7 +88,7 @@ nombre.textContent = `Total : ${total} `
 N_selection.textContent = `Sélectionnés : ${selection}`
 }
 
-liste.addEventListener('click', (e) => {
+liste.addEventListener('click', (e) => { //deligation
     if (e.target.classList.contains('box')) {
         mettreAJourCompteurs()
     }
@@ -95,6 +98,29 @@ liste.addEventListener('click', (e) => {
     }
 })
 
+
+const recherche=document.querySelector('#inp_recherche')
+recherche.addEventListener('input',(e)=>{
+    const a_liste= [...document.querySelectorAll('#liste li')]
+    const trouver = a_liste.filter(li=>li.dataset.nom.includes(e.target.value.toLowerCase()))
+    a_liste.forEach(li=>li.hidden=true)
+    trouver.forEach(li=>li.hidden= false)
+
+
+})
+
+const buttons= document.querySelector('.button')
+buttons.addEventListener('click',(e)=>{
+    if(e.target.tagName!='BUTTON')return
+    
+    const a_liste= [...document.querySelectorAll('#liste li')]
+    const trouver=a_liste.filter(li=>li.dataset.formation === e.target.dataset.formation)
+    a_liste.forEach(li=>li.hidden=true)
+    trouver.forEach(li=>li.hidden=false)
+    if(e.target.dataset.formation==='touts' ){
+        a_liste.forEach(li=>li.hidden=false)
+    }
+})
 
 
 
